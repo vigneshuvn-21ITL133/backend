@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+
+# Environment Variables
+.env
+.env.*
+
+# Logs
+*.log
+
+# Static files collected by collectstatic
+staticfiles/
+
+# Media files (optional)
+media/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Migrations (optional - usually DO NOT ignore)
+# */migrations/*
+# !*/migrations/__init__.py
