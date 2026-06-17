@@ -1,39 +1,26 @@
+
+# Create your models here.
 from django.db import models
 from django.conf import settings
-
+from requests_app.models import FoodRequest as Request
 
 class Pickup(models.Model):
 
     STATUS_CHOICES = (
-        ("scheduled", "Scheduled"),
-        ("ongoing", "Ongoing"),
-        ("completed", "Completed"),
+        ("scheduled","Scheduled"),
+        ("on_the_way","On The Way"),
+        ("collected","Collected"),
+        ("completed","Completed")
     )
 
-    request = models.ForeignKey(
-        "requests_app.FoodRequest",
+    request = models.OneToOneField(
+        Request,
         on_delete=models.CASCADE
-    )
-
-    volunteer = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE
-    )
-
-    pickup_address = models.TextField()
-
-    pickup_time = models.DateTimeField()
-
-    delivery_time = models.DateTimeField(
-        null=True,
-        blank=True
     )
 
     status = models.CharField(
         max_length=20,
-        choices=STATUS_CHOICES,
-        default="scheduled"
+        choices=STATUS_CHOICES
     )
 
-    def __str__(self):
-        return f"Pickup #{self.id}"
+    pickup_time = models.DateTimeField()

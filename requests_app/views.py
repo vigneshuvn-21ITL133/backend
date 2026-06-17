@@ -1,6 +1,5 @@
 from rest_framework import viewsets
-
-from .models import *
+from .models import FoodRequest
 from .serializers import FoodRequestSerializer
 
 
