@@ -1,0 +1,60 @@
+SHAREBITE API ENDPOINTS
+
+AUTHENTICATION
+POST   /api/auth/register/
+POST   /api/token/
+POST   /api/token/refresh/
+GET    /api/auth/profile/
+PUT    /api/auth/profile/
+
+DONATIONS
+GET    /api/donations/
+POST   /api/donations/
+GET    /api/donations/{id}/
+PUT    /api/donations/{id}/
+DELETE /api/donations/{id}/
+
+DONATION IMAGES
+GET    /api/donation-images/
+POST   /api/donation-images/
+GET    /api/donation-images/{id}/
+PUT    /api/donation-images/{id}/
+DELETE /api/donation-images/{id}/
+
+FOOD REQUESTS
+GET    /api/requests/
+POST   /api/requests/
+GET    /api/requests/{id}/
+PUT    /api/requests/{id}/
+DELETE /api/requests/{id}/
+
+PICKUPS
+GET    /api/pickups/
+POST   /api/pickups/
+GET    /api/pickups/{id}/
+PUT    /api/pickups/{id}/
+DELETE /api/pickups/{id}/
+
+MESSAGES
+GET    /api/messages/
+POST   /api/messages/
+GET    /api/messages/{id}/
+PUT    /api/messages/{id}/
+DELETE /api/messages/{id}/
+
+NOTIFICATIONS
+GET    /api/notifications/
+POST   /api/notifications/
+GET    /api/notifications/{id}/
+PUT    /api/notifications/{id}/
+DELETE /api/notifications/{id}/
+
+IMPACT
+GET    /api/impact/
+POST   /api/impact/
+GET    /api/impact/{id}/
+PUT    /api/impact/{id}/
+DELETE /api/impact/{id}/
+
+ADMIN
+/admin/

@@ -1,35 +1,25 @@
+from django.contrib.auth.models import User
 from rest_framework import serializers
 
-from .models import *
-
-
-class RegisterSerializer(serializers.ModelSerializer):
-
+class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
-        write_only=True
+        write_only=True,
+        min_length=6
     )
 
     class Meta:
         model = User
-
         fields = [
             "id",
             "username",
             "email",
-            "password",
-            "role",
-            "phone",
-            "address"
+            "password"
         ]
 
     def create(self, validated_data):
-
-        password = validated_data.pop("password")
-
-        user = User(**validated_data)
-
-        user.set_password(password)
-
-        user.save()
-
+        user = User.objects.create_user(
+            username=validated_data["username"],
+            email=validated_data["email"],
+            password=validated_data["password"]
+        )
         return user
