@@ -2,6 +2,10 @@ from rest_framework import serializers
 from .models import User
 
 
+
+
+class ForgotPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField()
 class UserSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True
