@@ -6,7 +6,7 @@ router = DefaultRouter()
 router.register(
     r"",
     FoodRequestViewSet,
-    basename="foodrequest"
+    basename="requests"
 )
 
 urlpatterns = router.urls

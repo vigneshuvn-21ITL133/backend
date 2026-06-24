@@ -1,5 +1,5 @@
 from django.db import models
-from accounts.models import User
+from django.conf import settings
 from donations.models import Donation
 
 
@@ -13,14 +13,15 @@ class FoodRequest(models.Model):
     )
 
     requester = models.ForeignKey(
-        User,
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name="requests"
+        related_name="food_requests"
     )
 
     donation = models.ForeignKey(
         Donation,
-        on_delete=models.CASCADE
+        on_delete=models.CASCADE,
+        related_name="requests"
     )
 
     quantity_requested = models.PositiveIntegerField()
@@ -29,7 +30,10 @@ class FoodRequest(models.Model):
 
     pickup_time = models.TimeField()
 
-    note = models.TextField(blank=True)
+    note = models.TextField(
+        blank=True,
+        null=True
+    )
 
     status = models.CharField(
         max_length=20,
@@ -37,7 +41,9 @@ class FoodRequest(models.Model):
         default="pending"
     )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
 
     def __str__(self):
-        return f"Request #{self.id}"
+        return f"Request #{self.id} - {self.requester.username}"

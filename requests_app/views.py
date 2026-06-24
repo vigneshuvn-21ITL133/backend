@@ -10,16 +10,12 @@ class FoodRequestViewSet(viewsets.ModelViewSet):
     serializer_class = FoodRequestSerializer
     permission_classes = [IsAuthenticated]
 
-    queryset = FoodRequest.objects.all()
-
     def get_queryset(self):
-
         return FoodRequest.objects.filter(
             requester=self.request.user
         ).order_by("-created_at")
 
     def perform_create(self, serializer):
-
         serializer.save(
             requester=self.request.user
         )

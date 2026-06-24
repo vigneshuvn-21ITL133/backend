@@ -1,33 +1,36 @@
 from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.parsers import MultiPartParser, FormParser
 
-from .models import *
-
-from .serializers import (
-    DonationSerializer,
-    DonationImageSerializer
-)
+from .models import Donation, DonationImage
+from .serializers import DonationSerializer
 
 
 class DonationViewSet(viewsets.ModelViewSet):
 
-    queryset = Donation.objects.all().order_by('-created_at')
-
+    permission_classes = [IsAuthenticated]   
     serializer_class = DonationSerializer
+    parser_classes = (
+        MultiPartParser,
+        FormParser,
+    )
 
-    permission_classes = [
-        IsAuthenticatedOrReadOnly
-    ]
+    queryset = Donation.objects.all().order_by(
+        "-created_at"
+    )
 
     def perform_create(self, serializer):
 
-        serializer.save(
+        donation = serializer.save(
             donor=self.request.user
         )
 
+        images = self.request.FILES.getlist(
+            "images"
+        )
 
-class DonationImageViewSet(viewsets.ModelViewSet):
-
-    queryset = DonationImage.objects.all()
-
-    serializer_class = DonationImageSerializer
+        for image in images:
+            DonationImage.objects.create(
+                donation=donation,
+                image=image
+            )
