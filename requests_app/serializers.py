@@ -14,6 +14,11 @@ class FoodRequestSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    requester_name = serializers.CharField(
+        source="requester.username",
+        read_only=True
+    )
+
     class Meta:
         model = FoodRequest
 
@@ -22,15 +27,11 @@ class FoodRequestSerializer(serializers.ModelSerializer):
             "donation",
             "donation_title",
             "donor_name",
+            "requester_name",
             "quantity_requested",
             "pickup_date",
             "pickup_time",
             "note",
-            "status",
-            "created_at",
-        ]
-
-        read_only_fields = [
             "status",
             "created_at",
         ]

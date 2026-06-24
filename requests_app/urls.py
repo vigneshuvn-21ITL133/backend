@@ -1,12 +1,25 @@
+from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import FoodRequestViewSet
+
+from .views import (
+    FoodRequestViewSet,
+    IncomingRequestView,
+)
 
 router = DefaultRouter()
 
 router.register(
     r"",
     FoodRequestViewSet,
-    basename="requests"
+    basename="food-request"
 )
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("", include(router.urls)),
+
+    path(
+        "incoming/",
+        IncomingRequestView.as_view(),
+        name="incoming-requests"
+    ),
+]

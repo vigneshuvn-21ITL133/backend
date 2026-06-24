@@ -11,12 +11,12 @@ class FoodRequestAdmin(admin.ModelAdmin):
         "donation",
         "quantity_requested",
         "status",
-        "pickup_date",
+        "created_at",
     )
 
     list_filter = (
         "status",
-        "pickup_date",
+        "created_at",
     )
 
     search_fields = (
